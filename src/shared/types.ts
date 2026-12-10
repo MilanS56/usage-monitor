@@ -1,0 +1,10 @@
+export type WindowKind = 'session'|'weekly'|'monthly';
+export type UsageWindow = { kind:WindowKind; used:number; remaining:number; resetAt?:string; observedAt:string; verified:boolean };
+export type UsageReading = { providerId:string; sourceLabel:string; windows:UsageWindow[]; currentModel?:string; fetchedAt:string; verified:boolean };
+export type Threshold = { id:string; window:WindowKind; direction:'used'|'remaining'; value:number; enabled:boolean; custom:boolean };
+export type ModelProfile = { id:string; name:string; category:'high'|'balanced'|'lightweight'; intensity:number; available:boolean; preferred:boolean };
+export type TaskInput = { description:string; complexity:'simple'|'moderate'|'complex'|'very_complex'; minutes:number; selectedModelId?:string };
+export type Assessment = { recommendation:'continue'|'balanced'|'lightweight'; modelName:string; low:number; high:number; afterLow:number; afterHigh:number; confidence:'Low'|'Medium'|'High'; message:string };
+export type Settings = { pollingMinutes:1|5|10|15|30; paused:boolean; startAtLogin:boolean; minimizeToTray:boolean; startMinimized:boolean; sound:boolean; sessionEnabled:boolean; weeklyEnabled:boolean; providerId:'manual'; };
+export type Alert = { id:number; createdAt:string; window:string; threshold:number; direction:string; message:string };
+export type ManualInput = { windows:Array<{kind:WindowKind; used:number; resetAt?:string}>; currentModel?:string };

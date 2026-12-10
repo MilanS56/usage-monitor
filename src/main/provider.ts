@@ -1,0 +1,4 @@
+import type { ManualInput, UsageReading } from '../shared/types'; import { clamp } from '../shared/logic';
+export class ManualProvider { id='manual'; get(input:ManualInput):UsageReading { const fetchedAt=new Date().toISOString(); return {providerId:this.id,sourceLabel:'Manual Mode – entered by user',fetchedAt,verified:false,currentModel:input.currentModel,windows:input.windows.map(x=>({kind:x.kind,used:clamp(x.used),remaining:clamp(100-x.used),resetAt:x.resetAt,observedAt:fetchedAt,verified:false}))}; } }
+/** Official sources are intentionally not scraped. An authenticated, documented integration can implement this interface later. */
+export const providerAvailability={manual:true,automatic:false,reason:'No documented local or API interface safely exposes personal subscription quota. Use Manual Mode or check Codex /usage and Settings → Usage.'};
